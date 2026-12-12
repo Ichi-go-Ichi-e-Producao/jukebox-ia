@@ -5,6 +5,7 @@
 
 import { familiaAmizadeTracks } from "./familiaAmizadeTracks";
 import { familiaAmizadeIdiomasTracks } from "./familiaAmizadeIdiomasTracks";
+import { mudancaTracks } from "./mudancaTracks";
 
 const CDN = "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031543551";
 
@@ -46,9 +47,17 @@ export type ThemeId =
   | "amizade"
   | "brasil-em-festa"
   | "familia-mundo"
-  | "amizade-mundo";
+  | "amizade-mundo"
+  | "mudanca-mundo";
 
 export const THEMES: Record<ThemeId, { id: ThemeId; title: string; subtitle: string; description: string; icon: string }> = {
+  "mudanca-mundo": {
+    id: "mudanca-mundo",
+    title: "Mudança · Pelo Mundo",
+    subtitle: "Sete faixas sobre recomeçar",
+    description: "Mudança, arrependimento e novos caminhos em seis faixas vocais e uma instrumental. Volver a Vivir abre a coleção com violão e palmas; o bônus em hebraico encerra a viagem. Gravações de IA do laboratório criativo, ainda não distribuídas nas lojas e sem revisão linguística nativa. A tentativa em aramaico/siríaco foi mantida como instrumental, sem letra cantada.",
+    icon: "↗",
+  },
   "familia-mundo": {
     id: "familia-mundo",
     title: "Família · Pelo Mundo",
@@ -171,6 +180,7 @@ export const THEMES: Record<ThemeId, { id: ThemeId; title: string; subtitle: str
 };
 
 export const tracks: Track[] = [
+  ...mudancaTracks,
   ...familiaAmizadeIdiomasTracks,
   ...familiaAmizadeTracks,
   // ========== TEMA 1: SER FELIZ ==========

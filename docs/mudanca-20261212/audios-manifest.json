@@ -1,0 +1,78 @@
+{
+  "collection": "Mudança · Pelo Mundo",
+  "audioUnmodified": true,
+  "displayOrder": [
+    "mudanca-04-espanhol",
+    "mudanca-01-amharico",
+    "mudanca-03-portugues",
+    "mudanca-05-japones",
+    "mudanca-06-frances",
+    "mudanca-02-aramaico",
+    "mudanca-07-hebraico"
+  ],
+  "tracks": [
+    {
+      "id": "mudanca-01-amharico",
+      "file": "01-amharico.mp3",
+      "bytes": 8692759,
+      "sha256": "f6438db79546b9e4084b12b0ac237b7be905f0d8e6cea89834fdedefa5244828",
+      "durationSeconds": 271.621,
+      "audioUrl": "https://ichi-go-ichi-e-producao.github.io/jukebox-ia/audio/mudanca-20261212/01-amharico.mp3",
+      "instrumental": false
+    },
+    {
+      "id": "mudanca-02-aramaico",
+      "file": "02-aramaico.mp3",
+      "bytes": 7460615,
+      "sha256": "bf27e41060509c82c5e2f07b3818b116acbcf4e25ee151bbca653423d8eff466",
+      "durationSeconds": 233.117,
+      "audioUrl": "https://ichi-go-ichi-e-producao.github.io/jukebox-ia/audio/mudanca-20261212/02-aramaico.mp3",
+      "instrumental": true
+    },
+    {
+      "id": "mudanca-03-portugues",
+      "file": "03-portugues.mp3",
+      "bytes": 6556987,
+      "sha256": "80344003cdea9d25ec543b6c9bdcb0d016603559219c27fde50cc9dca39c9d66",
+      "durationSeconds": 204.878,
+      "audioUrl": "https://ichi-go-ichi-e-producao.github.io/jukebox-ia/audio/mudanca-20261212/03-portugues.mp3",
+      "instrumental": false
+    },
+    {
+      "id": "mudanca-04-espanhol",
+      "file": "04-espanhol.mp3",
+      "bytes": 7475662,
+      "sha256": "3346f70e00a4765d5e240fc95ebc30832a665ebd73bd34e2cedc327a8083dd3c",
+      "durationSeconds": 233.587,
+      "audioUrl": "https://ichi-go-ichi-e-producao.github.io/jukebox-ia/audio/mudanca-20261212/04-espanhol.mp3",
+      "instrumental": false
+    },
+    {
+      "id": "mudanca-05-japones",
+      "file": "05-japones.mp3",
+      "bytes": 7617768,
+      "sha256": "ce813ee1f52d6860c9af3781f3cd731bf004f73ba5e1a24f98577497b2a443af",
+      "durationSeconds": 238.028,
+      "audioUrl": "https://ichi-go-ichi-e-producao.github.io/jukebox-ia/audio/mudanca-20261212/05-japones.mp3",
+      "instrumental": false
+    },
+    {
+      "id": "mudanca-06-frances",
+      "file": "06-frances.mp3",
+      "bytes": 7035133,
+      "sha256": "7ea2e86febedfd6f9fe947b8c478b4f7e61df4b38fa77501b929b4a35547dc47",
+      "durationSeconds": 219.82,
+      "audioUrl": "https://ichi-go-ichi-e-producao.github.io/jukebox-ia/audio/mudanca-20261212/06-frances.mp3",
+      "instrumental": false
+    },
+    {
+      "id": "mudanca-07-hebraico",
+      "file": "07-hebraico.mp3",
+      "bytes": 7514114,
+      "sha256": "de9d9cc153b4d5853493cfa0fe37887960510d4f53e1a7a692b50596f7facd3c",
+      "durationSeconds": 234.789,
+      "audioUrl": "https://ichi-go-ichi-e-producao.github.io/jukebox-ia/audio/mudanca-20261212/07-hebraico.mp3",
+      "instrumental": false
+    }
+  ]
+}
