@@ -1,0 +1,28 @@
+{
+  "title": "A Estrela do Meio",
+  "artist": "Lúmen Trap",
+  "dedication": "Homenagem a Adriana Sayuri",
+  "theme": "Minha Eterna Estrela do Meio",
+  "source_duration_seconds": 292.2,
+  "source_sha256": "24b27101b261ac74e6e7f5cc0bfd5a1dadb76363239917bd88e4e00d5e4b18ed",
+  "source_cover_sha256": "738e5241a32399c354ec78b5a3b2b5bd75f167738c2430ad86b7521f32a2da15",
+  "audio": {
+    "file": "client/public/audio/estrela-do-meio/a-estrela-do-meio.mp3",
+    "url": "https://ichi-go-ichi-e-producao.github.io/jukebox-ia/audio/estrela-do-meio/a-estrela-do-meio.mp3",
+    "bytes": 11690017,
+    "sha256": "b6e344d91740877b3a2afa1e85e30e476c48c4b2e7941b296f019db562e6aa3e",
+    "processing": "Full song encoded to MP3 320 kbps; no cuts, fades, EQ, gain, normalization or remix."
+  },
+  "cover": {
+    "file": "client/public/covers/estrela-do-meio/a-estrela-do-meio.jpg",
+    "url": "https://ichi-go-ichi-e-producao.github.io/jukebox-ia/covers/estrela-do-meio/a-estrela-do-meio.jpg",
+    "dimensions": [
+      960,
+      960
+    ],
+    "bytes": 310766,
+    "sha256": "24cea366cde7a74270ff8d8b50101e0ab369ff0f0d1870c6708cd14e9927a17b",
+    "processing": "Approved square JPEG reduced to 960x960; no crop or new text."
+  },
+  "publication": "Quiet addition to Jukeboxia authorized by user; no release announcement, new streaming link, exclusive claim or distribution submission."
+}

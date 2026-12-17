@@ -3,13 +3,14 @@
  * Dark background, neon accents per genre, vinyl animations
  * Font: Righteous (display) + Space Grotesk (body)
  * ============================================================ */
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Music, Sparkles, ArrowLeft } from "lucide-react";
 import TrackCard from "@/components/TrackCard";
 import NowPlaying from "@/components/NowPlaying";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { tracks, THEMES, getTracksByTheme, ThemeId } from "@/lib/musicData";
+import { estrelaDoMeioCoverUrl } from "@/lib/estrelaDoMeioTrack";
 
 const HERO_IMG = "https://private-us-east-1.manuscdn.com/sessionFile/MzFEzFo2637twJ2OjGzEFt/sandbox/oCPHhJcDVNScV7gFzBxif8-img-1_1770710055000_na1fn_anVrZWJveC1oZXJv.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvTXpGRXpGbzI2Mzd0d0oyT2pHekVGdC9zYW5kYm94L29DUEhoSmNEVk5TY1Y3Z0Z6QnhpZjgtaW1nLTFfMTc3MDcxMDA1NTAwMF9uYTFmbl9hblZyWldKdmVDMW9aWEp2LnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=rOIGqfxx47eUC~8J5YffK5qfDA60DxV1S4u0jnMd47BFnKRZwEoDikrUKUbSmlMAnr2omIsc8YfhBB8mYr7xAp2ETqdSaIMeOWpti3snLC4kUMAlgzTM64giUXexvR0keoyPjiMzBpBMJNwwKBprthCmFBweuQKTzruKENtYATvdn4ilkx8NEnuWKxe6qIiizJTeeDRt1r9WqL8BqcqX0UmcqDLOmLbb91PA6552hfSkSOm15iHTlGKxmodr1aUajb9YLLNa-VOfG2PCKePzbo~xrB0iCdDiClGCmLsctI67h9GwFLxcaexh4yg69eCd~qh279y3KyBRUmyQnWttZw__";
 const WORLD_IMG = "https://private-us-east-1.manuscdn.com/sessionFile/MzFEzFo2637twJ2OjGzEFt/sandbox/oCPHhJcDVNScV7gFzBxif8-img-3_1770710049000_na1fn_d29ybGQtbXVzaWMtbmVvbg.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvTXpGRXpGbzI2Mzd0d0oyT2pHekVGdC9zYW5kYm94L29DUEhoSmNEVk5TY1Y3Z0Z6QnhpZjgtaW1nLTNfMTc3MDcxMDA0OTAwMF9uYTFmbl9kMjl5YkdRdGJYVnphV010Ym1WdmJnLnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=eZaN0UyM2nyj6HdXMtd8LxB7kig~kKWf6YPkWv4-CzUz6HVEY41gghxl26o6Cm-UQxCeXFdAppRx4GXziqEN7f4WRTEKu2dkc3CBFs2kAS7CsGfzhS~br9BiAGgi1gTjf3bEn9t0d-sInA6RZKlkAdHjjpbAOx4Q3VW8y8X2RAaSWIO2gKNLVSRMDkZCzs74joedYAjFtmqMAwcO3QTco0h9XH3oyitFFhmlc0mAoIVfcYpo4OGxSF5Y59gdS0DCMst5z1kJCuotln6xrdLxCgrC6sqyKVxfukiPGj5ywvDjyLhIorX~kbwFnHp3K1jzXGC3hfJ6WCjG9bnXD2qwHg__";
@@ -29,6 +30,7 @@ const THEME_COLORS: Record<ThemeId, { main: string; rgb: string }> = {
   "harmonia":      { main: "#8bc34a", rgb: "139, 190, 74" },
   "lumen-trap-oficiais": { main: "#1ed760", rgb: "30, 215, 96" },
   "lumen-trap-exclusivas": { main: "#fb7185", rgb: "251, 113, 133" },
+  "estrela-do-meio": { main: "#e5bd78", rgb: "229, 189, 120" },
   "familia": { main: "#fb7185", rgb: "251, 113, 133" },
   "amizade": { main: "#22d3ee", rgb: "34, 211, 238" },
   "brasil-em-festa": { main: "#fbbf24", rgb: "251, 191, 36" },
@@ -39,8 +41,39 @@ const THEME_COLORS: Record<ThemeId, { main: string; rgb: string }> = {
 
 const SPOTIFY_ARTIST_URL = "https://open.spotify.com/artist/6QaFYDGzDQ3aU3luXPfj9o";
 
+export function getInitialTheme(search: string): ThemeId {
+  const themeId = new URLSearchParams(search).get("tema");
+  return themeId && Object.prototype.hasOwnProperty.call(THEMES, themeId)
+    ? (themeId as ThemeId)
+    : "mudanca-mundo";
+}
+
+export function EstrelaDoMeioTribute() {
+  return (
+    <figure
+      className="mb-6 flex flex-col items-center gap-6 rounded-xl border p-5 sm:flex-row sm:p-6"
+      style={{ background: "#101b30", borderColor: "rgba(229, 189, 120, 0.25)" }}
+    >
+      <img
+        src={estrelaDoMeioCoverUrl}
+        alt="Capa de A Estrela do Meio, homenagem a Adriana Sayuri"
+        width={960}
+        height={960}
+        className="aspect-square w-full max-w-64 shrink-0 object-contain"
+      />
+      <figcaption className="text-center sm:text-left">
+        <p className="text-lg leading-relaxed" style={{ color: "#e5bd78" }}>
+          Ela é sua, Sayuri. Pra sempre.
+        </p>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function Home() {
-  const [activeTheme, setActiveTheme] = useState<ThemeId>("mudanca-mundo");
+  const [activeTheme, setActiveTheme] = useState<ThemeId>(() =>
+    getInitialTheme(typeof window === "undefined" ? "" : window.location.search),
+  );
   const player = useAudioPlayer();
   const themeTracks = getTracksByTheme(activeTheme);
   const themeInfo = THEMES[activeTheme];
@@ -191,7 +224,7 @@ export default function Home() {
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-lg">{theme.icon}</span>
                   <h3
-                    className="text-sm font-bold truncate"
+                    className={`text-sm font-bold ${themeId === "estrela-do-meio" ? "min-w-0 whitespace-normal break-words" : "truncate"}`}
                     style={{
                       fontFamily: "var(--font-display)",
                       color: isActive ? tc.main : "rgba(255,255,255,0.7)",
@@ -246,6 +279,8 @@ export default function Home() {
         </div>
 
         <p className="text-sm text-white/40 mb-6 -mt-3">{themeInfo.description}</p>
+
+        {activeTheme === "estrela-do-meio" && <EstrelaDoMeioTribute />}
 
         {themeTracks.length === 0 ? (
           <div className="text-center py-16 text-white/30">

@@ -67,7 +67,7 @@ describe("Coleção Mudança · Pelo Mundo", () => {
   });
 
   it("preserva exatamente as 48 faixas anteriores", () => {
-    const anteriores = tracks.filter((track) => !track.id.startsWith("mudanca-"));
+    const anteriores = tracks.filter((track) => !track.id.startsWith("mudanca-") && track.id !== "lumen-a-estrela-do-meio");
     expect(catalogoAntesMudanca).toHaveLength(48);
     expect(anteriores).toHaveLength(catalogoAntesMudanca.length);
     expect(anteriores).toEqual(catalogoAntesMudanca);

@@ -6,6 +6,7 @@
 import { familiaAmizadeTracks } from "./familiaAmizadeTracks";
 import { familiaAmizadeIdiomasTracks } from "./familiaAmizadeIdiomasTracks";
 import { mudancaTracks } from "./mudancaTracks";
+import { estrelaDoMeioTrack } from "./estrelaDoMeioTrack";
 
 const CDN = "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031543551";
 
@@ -43,6 +44,7 @@ export type ThemeId =
   | "harmonia"
   | "lumen-trap-oficiais"
   | "lumen-trap-exclusivas"
+  | "estrela-do-meio"
   | "familia"
   | "amizade"
   | "brasil-em-festa"
@@ -106,6 +108,13 @@ export const THEMES: Record<ThemeId, { id: ThemeId; title: string; subtitle: str
     subtitle: "Versões especiais que vivem primeiro aqui",
     description: "Masters e versões exclusivas da Lúmen Trap disponíveis somente no Jukeboxia.",
     icon: "◈",
+  },
+  "estrela-do-meio": {
+    id: "estrela-do-meio",
+    title: "Minha Eterna Estrela do Meio",
+    subtitle: "Homenagem a Adriana Sayuri",
+    description: "Para Sayuri, a estrela do meio das Três Marias. Uma canção de saudade e gratidão pela luz que permanece.",
+    icon: "✦",
   },
   "ser-feliz": {
     id: "ser-feliz",
@@ -692,6 +701,7 @@ export const tracks: Track[] = [
     theme: "lumen-trap-exclusivas",
     isExclusive: true,
   },
+  estrelaDoMeioTrack,
 ];
 
 export function getTracksByTheme(themeId: ThemeId): Track[] {
